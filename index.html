@@ -18,7 +18,7 @@ h2 { margin:0 0 2px; font-size:1.125rem; line-height:1.6; }
 p { margin:0; max-width:48ch; }
 .lead { max-width:30ch; font-size:1.3125rem; line-height:1.45; }
 .email { margin-top:28px; }
-.email a { display:inline-block; padding-block:6px; font-size:1.3125rem; font-weight:500; overflow-wrap:anywhere; }
+.email a:not([hidden]) { display:inline-block; padding-block:6px; font-size:1.3125rem; font-weight:500; overflow-wrap:anywhere; }
 a { color:#183478; }
 a:hover { color:#0a1a44; }
 a:focus-visible { outline:2px solid #183478; outline-offset:4px; }
@@ -31,7 +31,7 @@ a:focus-visible { outline:2px solid #183478; outline-offset:4px; }
 <div class="intro">
 <h1>justbrowsingcode</h1>
 <p class="lead">Games and desktop tools from an independent developer.</p>
-<p class="email">Questions, feedback or a problem to report:<br><a href="mailto:codedev.life720@aleeas.com">codedev.life720@aleeas.com</a></p>
+<p class="email">Questions, feedback or a problem to report:<br><a id="contact" hidden></a><noscript>Turn on JavaScript to see the address.</noscript></p>
 </div>
 <div class="about">
 <section><h2>Games</h2><p>The first is in development. More here when there's something to play.</p></section>
@@ -40,5 +40,13 @@ a:focus-visible { outline:2px solid #183478; outline-offset:4px; }
 </div>
 </div>
 </main>
+<script>
+// The address is stored scrambled so that spam scrapers don't pick it up.
+const address = [...atob("bW9jLnNhZWVsYUAwMjdlZmlsLnZlZGVkb2M=")].reverse().join("");
+const link = document.getElementById("contact");
+link.href = "mailto:" + address;
+link.textContent = address;
+link.hidden = false;
+</script>
 </body>
 </html>
